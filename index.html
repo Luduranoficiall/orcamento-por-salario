@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><title>Orçamento por Salário · Luduranoficiall</title>
+<meta name="description" content="Eu divido seu salário por uma regra clara, comparo as contas fixas com a fatia essencial e mostro reserva e valor livre.">
+<style>
+:root{--p:#0a0a0a;--c:#151310;--i:#201d17;--o:#d4af37;--t:#f4edd8;--s:#c2b99f;--b:#3a331f;--v:#8bc07a;--r:#e08a8a}*{box-sizing:border-box}body{margin:0;background:var(--p);color:var(--t);font-family:system-ui,Arial,sans-serif;line-height:1.5}header,main,footer{max-width:1040px;margin:auto;padding:20px}header{border-top:5px solid var(--o)}.marca{color:var(--o);letter-spacing:.25em;text-transform:uppercase;font-size:.75rem}h1{font-size:2rem;margin:.4rem 0}h1 span,.preco strong{color:var(--o)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.card,section{background:var(--c);border:1px solid var(--b);border-radius:15px;padding:18px;margin:14px 0}.card small{color:var(--s);text-transform:uppercase}.valor{font-size:1.4rem;font-weight:800;margin-top:5px}.neg{color:var(--r)}.pos{color:var(--v)}form{display:flex;gap:10px;flex-wrap:wrap;align-items:end}label{display:block;color:var(--s);font-size:.8rem;margin-bottom:4px}.campo{flex:1 1 155px}input,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--b);background:var(--i);color:var(--t);color-scheme:dark}button,.whats{padding:11px 16px;border-radius:10px;border:1px solid var(--o);background:var(--o);color:#111;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}.sec{background:transparent;color:var(--o)}:focus-visible{outline:3px solid var(--o);outline-offset:2px}table{width:100%;border-collapse:collapse}th,td{padding:10px 6px;border-bottom:1px solid var(--b);text-align:left}.barra{height:14px;background:var(--i);border-radius:99px;overflow:hidden}.barra div{height:100%;background:var(--o)}#msg{min-height:1.5em;color:var(--o)}footer{color:var(--s);text-align:center}.flutuante{position:fixed;right:16px;bottom:16px}@media(max-width:600px){table{font-size:.9rem}h1{font-size:1.6rem}}@media print{body{background:#fff;color:#111}form,.acoes,.flutuante,#msg{display:none!important}.card,section{background:#fff;border-color:#bbb}}
+</style></head><body>
+<header><div class="marca">Luduranoficiall · Sênior Master</div><h1>Orçamento por <span>Salário</span></h1>
+<p>Eu transformo o salário que caiu em três destinos visíveis. Você confere se as contas fixas cabem na parte essencial antes de gastar o restante.</p>
+<p class="preco">Produto digital a partir de <strong>R$ 67</strong>. Falo com você direto no WhatsApp em <a style="color:var(--o)" href="https://wa.me/5512996262600">https://wa.me/5512996262600</a> para fechar com Nota Fiscal.</p></header>
+<main>
+<p id="msg" aria-live="polite"></p>
+<div class="acoes"><button class="sec" id="csv" type="button">Exportar CSV</button> <button class="sec" id="pdf" type="button">Imprimir ou salvar em PDF</button></div>
+<div class="grid" id="cartoes" aria-live="polite"></div>
+<section><h2>Salário e regra</h2><p>Informe somente o valor líquido que realmente entra. Extras são valores avulsos deste ciclo.</p>
+<form id="config">
+<div class="campo"><label for="salario">Salário líquido</label><input id="salario" type="number" min="0" step="0.01" required></div>
+<div class="campo"><label for="extras">Extras do ciclo</label><input id="extras" type="number" min="0" step="0.01"></div>
+<div class="campo"><label for="proximo">Data do próximo salário</label><input id="proximo" type="date"></div>
+<div class="campo"><label for="regra">Regra de divisão</label><select id="regra"><option value="50/30/20">50/30/20</option><option value="60/20/20">60/20/20</option><option value="personalizada">Personalizada</option></select></div>
+<div class="campo"><label for="pe">Essenciais em %</label><input id="pe" type="number" min="0" max="100" step="0.1" value="50"></div>
+<div class="campo"><label for="pl">Livre e lazer em %</label><input id="pl" type="number" min="0" max="100" step="0.1" value="30"></div>
+<div class="campo"><label for="pr">Reserva em %</label><input id="pr" type="number" min="0" max="100" step="0.1" value="20"></div>
+<button>Salvar salário</button></form><p>Na regra personalizada, eu só aceito percentuais que somam exatamente 100%.</p></section>
+<section><h2>Leitura da divisão</h2><div id="leitura"></div></section>
+<section><h2>Contas fixas</h2>
+<form id="conta"><input type="hidden" id="cid">
+<div class="campo"><label for="nome">Nome da conta</label><input id="nome" maxlength="80" required></div>
+<div class="campo"><label for="valor">Valor</label><input id="valor" type="number" min="0.01" step="0.01" required></div>
+<div class="campo"><label for="dia">Dia de vencimento</label><input id="dia" type="number" min="1" max="31" required></div>
+<button id="salvarConta">Adicionar conta</button><button class="sec" id="cancelar" type="button" hidden>Cancelar edição</button></form>
+<div style="overflow:auto"><table><thead><tr><th>Conta</th><th>Vencimento</th><th>Valor</th><th>Ações</th></tr></thead><tbody id="lista"></tbody></table></div></section>
+<section><h2>Privacidade sem promessa falsa</h2><p>Eu salvo os dados no localStorage deste navegador, sem servidor e sem cadastro. Isso não é criptografia. Quem usa o mesmo aparelho e o mesmo navegador pode ver os valores, e limpar os dados do navegador apaga o orçamento. Exporte o CSV quando quiser uma cópia.</p>
+<p>Este produto organiza números informados por você. Eu não prometo sobra, rendimento nem resultado financeiro.</p></section>
+</main><footer><strong>Luduranoficiall</strong> · CNPJ 65.222.435/0001-26 · Empresa de São José dos Campos, 100% home office, atendendo todo o Brasil.</footer>
+<a class="whats flutuante" href="https://wa.me/5512996262600" aria-label="Falar com Lucas no WhatsApp">WhatsApp</a>
+<script>
+/*CORE*/
+const REGRAS={"50/30/20":{essenciais:50,lazer:30,reserva:20},"60/20/20":{essenciais:60,lazer:20,reserva:20}};
+const arredonda=n=>Math.round((Number(n)+Number.EPSILON)*100)/100;
+function percentuais(e){return e.regra==="personalizada"?e.personalizada:REGRAS[e.regra]}
+function validarEstado(e){const erros=[];if(!e||typeof e!=="object")return["Estado inválido"];
+ if(!Number.isFinite(e.salario)||e.salario<0)erros.push("Salário inválido");
+ if(!Number.isFinite(e.extras)||e.extras<0)erros.push("Extras inválidos");
+ if(!["50/30/20","60/20/20","personalizada"].includes(e.regra))erros.push("Regra inválida");
+ const p=percentuais(e);if(!p||["essenciais","lazer","reserva"].some(k=>!Number.isFinite(p[k])||p[k]<0||p[k]>100))erros.push("Percentuais inválidos");
+ else if(Math.abs(p.essenciais+p.lazer+p.reserva-100)>0.001)erros.push("Os percentuais precisam somar 100%");
+ if(e.proximo&&!/^\d{4}-\d{2}-\d{2}$/.test(e.proximo))erros.push("Data inválida");
+ if(!Array.isArray(e.contas))erros.push("Contas inválidas");else e.contas.forEach(c=>{if(validarConta(c).length)erros.push("Conta inválida")});
+ return erros}
+function validarConta(c){const e=[];if(!c||!String(c.nome||"").trim())e.push("Nome obrigatório");if(!Number.isFinite(c&&c.valor)||c.valor<=0)e.push("Valor deve ser positivo");if(!Number.isInteger(c&&c.dia)||c.dia<1||c.dia>31)e.push("Dia entre 1 e 31");return e}
+function calcular(e,hoje=new Date()){const p=percentuais(e),total=arredonda(e.salario+e.extras);
+ const essenciais=arredonda(total*p.essenciais/100),reserva=arredonda(total*p.reserva/100),lazer=arredonda(total-essenciais-reserva);
+ const fixos=arredonda(e.contas.reduce((a,c)=>a+c.valor,0)),diferenca=arredonda(essenciais-fixos),livre=arredonda(total-fixos-reserva);
+ let dias=null,porDia=null,porSemana=null;
+ if(e.proximo){const a=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()),b=new Date(e.proximo+"T00:00:00");dias=Math.round((b-a)/86400000);
+  if(dias>0&&livre>0){porDia=arredonda(livre/dias);porSemana=arredonda(porDia*7)}}
+ return{total,percentuais:p,essenciais,lazer,reserva,fixos,diferenca,livre,dias,porDia,porSemana,fixosPercentual:total?arredonda(fixos/total*100):0}}
+function csvEscape(v){let s=String(v??"");if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
+function gerarCSV(e){const c=calcular(e);const linhas=[["tipo","nome","valor","detalhe"],["salario","Salário líquido",e.salario,""],["extras","Extras",e.extras,""],["regra",e.regra,"",c.percentuais.essenciais+"/"+c.percentuais.lazer+"/"+c.percentuais.reserva],["resumo","Contas fixas",c.fixos,""],["resumo","Reserva",c.reserva,""],["resumo","Valor livre após fixos e reserva",c.livre,""],...e.contas.map(x=>["conta fixa",x.nome,x.valor,"dia "+x.dia])];
+ return "\ufeff"+linhas.map(l=>l.map(csvEscape).join(";")).join("\r\n")}
+function serializar(e){return JSON.stringify(e)}
+function restaurar(s){try{const e=JSON.parse(s);return validarEstado(e).length?null:e}catch{return null}}
+/*ENDCORE*/
+const CHAVE="luduran.orcamentoPorSalario.v1", $=id=>document.getElementById(id);
+let estado=restaurar(localStorage.getItem(CHAVE))||{salario:0,extras:0,proximo:"",regra:"50/30/20",personalizada:{essenciais:50,lazer:30,reserva:20},contas:[]};
+const moeda=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+function salvar(m){localStorage.setItem(CHAVE,serializar(estado));$("msg").textContent=m||"";render()}
+function preencher(){ $("salario").value=estado.salario;$("extras").value=estado.extras;$("proximo").value=estado.proximo;$("regra").value=estado.regra;const p=estado.personalizada;$("pe").value=p.essenciais;$("pl").value=p.lazer;$("pr").value=p.reserva;const pers=estado.regra==="personalizada";["pe","pl","pr"].forEach(id=>$(id).disabled=!pers)}
+function render(){preencher();const c=calcular(estado);
+ const cards=[["Total do ciclo",c.total],["Essenciais planejados",c.essenciais],["Contas fixas",c.fixos],["Diferença da fatia",c.diferenca],["Reserva planejada",c.reserva],["Livre após fixos e reserva",c.livre]];
+ $("cartoes").innerHTML=cards.map(x=>`<article class="card"><small>${x[0]}</small><div class="valor ${x[1]<0?"neg":""}">${moeda(x[1])}</div></article>`).join("");
+ const pct=c.essenciais?Math.min(100,c.fixos/c.essenciais*100):0;
+ let ritmo="Informe uma data futura e mantenha valor livre positivo para eu calcular o ritmo até o próximo salário.";
+ if(c.porDia!==null)ritmo=`Faltam ${c.dias} dias. O teto médio é ${moeda(c.porDia)} por dia e ${moeda(c.porSemana)} por semana.`;
+ else if(c.dias!==null&&c.dias<=0)ritmo="A data informada não está no futuro, por isso eu não calculo valor por dia.";
+ else if(c.livre<=0&&c.total>0)ritmo="Não há valor livre positivo neste ciclo, por isso eu não apresento um teto diário enganoso.";
+ $("leitura").innerHTML=`<p>Regra aplicada: <strong>${c.percentuais.essenciais}% essenciais, ${c.percentuais.lazer}% livres e lazer, ${c.percentuais.reserva}% reserva</strong>. Fatia de lazer planejada: ${moeda(c.lazer)}.</p>
+ <p>As contas fixas usam ${c.fixosPercentual.toLocaleString("pt-BR")}% do total e ficam <strong class="${c.diferenca<0?"neg":"pos"}">${moeda(Math.abs(c.diferenca))} ${c.diferenca<0?"acima":"abaixo"}</strong> da fatia essencial.</p>
+ <div class="barra" aria-label="Uso da fatia essencial"><div style="width:${pct}%"></div></div><p>${ritmo}</p>`;
+ $("lista").innerHTML=estado.contas.length?estado.contas.slice().sort((a,b)=>a.dia-b.dia).map(c=>`<tr><td></td><td>Dia ${c.dia}</td><td>${moeda(c.valor)}</td><td><button class="sec" data-e="${c.id}">Editar</button> <button class="sec" data-x="${c.id}">Excluir</button></td></tr>`).join(""):'<tr><td colspan="4">Nenhuma conta fixa cadastrada.</td></tr>';
+ [...$("lista").rows].forEach((r,i)=>{const ordenadas=estado.contas.slice().sort((a,b)=>a.dia-b.dia);if(ordenadas[i])r.cells[0].textContent=ordenadas[i].nome});
+ document.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{const c=estado.contas.find(x=>x.id===b.dataset.e);$("cid").value=c.id;$("nome").value=c.nome;$("valor").value=c.valor;$("dia").value=c.dia;$("salvarConta").textContent="Salvar edição";$("cancelar").hidden=false;$("nome").focus()});
+ document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{if(confirm("Excluir esta conta fixa?")){estado.contas=estado.contas.filter(x=>x.id!==b.dataset.x);salvar("Conta excluída.")}})}
+$("regra").onchange=()=>{const p=$("regra").value==="personalizada";["pe","pl","pr"].forEach(id=>$(id).disabled=!p)};
+$("config").onsubmit=e=>{e.preventDefault();const novo={...estado,salario:Number($("salario").value),extras:Number($("extras").value||0),proximo:$("proximo").value,regra:$("regra").value,personalizada:{essenciais:Number($("pe").value),lazer:Number($("pl").value),reserva:Number($("pr").value)}};const erros=validarEstado(novo);if(erros.length){$("msg").textContent=erros.join(". ");return}estado=novo;salvar("Salário e regra salvos neste aparelho.")};
+$("conta").onsubmit=e=>{e.preventDefault();const c={id:$("cid").value||crypto.randomUUID(),nome:$("nome").value.trim(),valor:Number($("valor").value),dia:Number($("dia").value)};const erros=validarConta(c);if(erros.length){$("msg").textContent=erros.join(". ");return}const i=estado.contas.findIndex(x=>x.id===c.id);if(i>=0)estado.contas[i]=c;else estado.contas.push(c);e.target.reset();$("cid").value="";$("salvarConta").textContent="Adicionar conta";$("cancelar").hidden=true;salvar("Conta fixa salva.")};
+$("cancelar").onclick=()=>{$("conta").reset();$("cid").value="";$("salvarConta").textContent="Adicionar conta";$("cancelar").hidden=true};
+$("pdf").onclick=()=>print();
+$("csv").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([gerarCSV(estado)],{type:"text/csv;charset=utf-8"}));a.download="orcamento-por-salario.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)};
+render();
+</script></body></html>

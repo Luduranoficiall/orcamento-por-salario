@@ -1,0 +1,25 @@
+const fs=require("fs"),path=require("path"),assert=require("assert");
+const raiz=path.join(__dirname,".."),html=fs.readFileSync(path.join(raiz,"index.html"),"utf8");
+const core=html.match(/\/\*CORE\*\/([\s\S]*?)\/\*ENDCORE\*\//)[1];
+const api=new Function(core+";return{calcular,validarEstado,validarConta,gerarCSV,serializar,restaurar,REGRAS}")();
+let n=0;function t(nome,fn){fn();n++;console.log("ok",n,nome)}
+const base=()=>({salario:4000,extras:500,proximo:"2026-12-20",regra:"50/30/20",personalizada:{essenciais:50,lazer:30,reserva:20},contas:[{id:"1",nome:"Aluguel",valor:1500,dia:10},{id:"2",nome:"Luz",valor:250,dia:15}]});
+t("50/30/20 com extras",()=>{const c=api.calcular(base(),new Date(2026,11,10));assert.deepStrictEqual([c.total,c.essenciais,c.lazer,c.reserva],[4500,2250,1350,900])});
+t("60/20/20",()=>{const e=base();e.regra="60/20/20";const c=api.calcular(e);assert.deepStrictEqual([c.essenciais,c.lazer,c.reserva],[2700,900,900])});
+t("personalizada soma 100",()=>{const e=base();e.regra="personalizada";e.personalizada={essenciais:55,lazer:25,reserva:20};assert.strictEqual(api.validarEstado(e).length,0)});
+t("personalizada rejeita 99",()=>{const e=base();e.regra="personalizada";e.personalizada={essenciais:54,lazer:25,reserva:20};assert.ok(api.validarEstado(e).some(x=>x.includes("100")))});
+t("fixos e diferença",()=>{const c=api.calcular(base());assert.strictEqual(c.fixos,1750);assert.strictEqual(c.diferenca,500)});
+t("livre após fixos e reserva",()=>assert.strictEqual(api.calcular(base()).livre,1850));
+t("livre negativo visível",()=>{const e=base();e.contas=[{id:"1",nome:"Tudo",valor:4000,dia:1}];assert.strictEqual(api.calcular(e).livre,-400);assert.strictEqual(api.calcular(e,new Date(2026,11,10)).porDia,null)});
+t("ritmo dia e semana",()=>{const c=api.calcular(base(),new Date(2026,11,10));assert.strictEqual(c.dias,10);assert.strictEqual(c.porDia,185);assert.strictEqual(c.porSemana,1295)});
+t("data passada sem ritmo",()=>assert.strictEqual(api.calcular(base(),new Date(2026,11,21)).porDia,null));
+t("persistência válida",()=>assert.deepStrictEqual(api.restaurar(api.serializar(base())),base()));
+t("persistência quebrada rejeitada",()=>assert.strictEqual(api.restaurar("{quebrado"),null));
+t("validação conta",()=>{assert.ok(api.validarConta({nome:"",valor:0,dia:32}).length===3)});
+t("validação salário negativo",()=>{const e=base();e.salario=-1;assert.ok(api.validarEstado(e).length)});
+t("CSV seguro",()=>{const e=base();e.contas[0].nome='=SOMA("x")';const csv=api.gerarCSV(e);assert.ok(csv.includes("\"'=SOMA"));assert.ok(csv.includes("Valor livre"))});
+t("preço e WhatsApp e CNPJ",()=>{assert.ok(html.includes("a partir de <strong>R$ 67"));assert.ok(html.includes("https://wa.me/5512996262600"));assert.ok(html.includes("65.222.435/0001-26"))});
+t("CSP localStorage PDF acessibilidade",()=>{["Content-Security-Policy","localStorage","Imprimir ou salvar em PDF","aria-live"].forEach(x=>assert.ok(html.includes(x)))});
+t("zero travessões",()=>{const arquivos=["index.html","README.md","docs/arquitetura.md"];arquivos.forEach(f=>assert.ok(!/[—–]/.test(fs.readFileSync(path.join(raiz,f),"utf8")),f))});
+t("honestidade criptografia",()=>assert.ok(html.includes("Isso não é criptografia")));
+console.log(`${n}/${n} testes aprovados`);
