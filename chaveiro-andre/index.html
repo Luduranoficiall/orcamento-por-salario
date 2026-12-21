@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Demonstração — Agente de WhatsApp | Chaveiro Assistência 24h</title>
-<meta name="description" content="Demonstração interativa do agente de IA no WhatsApp da Chaveiro Assistência 24h, de Recife. Faça o papel do cliente e veja o chamado chegar organizado para o André.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23075e54'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle'%3E%F0%9F%94%91%3C/text%3E%3C/svg%3E">
+<title>Agente de WhatsApp | CHAVEIRO ASSISTÊNCIA 24 HORAS — Recife/PE</title>
+<meta name="description" content="Agente de IA no WhatsApp da CHAVEIRO ASSISTÊNCIA 24 HORAS, de Recife/PE, configurado com os preços e horários reais do André. Faça o papel do cliente e veja o chamado chegar organizado.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230a2351'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle'%3E%F0%9F%98%82%3C/text%3E%3C/svg%3E">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html, body { height:100%; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background:#0b141a;
+    background:#060d1f;
     display:flex; align-items:center; justify-content:center;
     min-height:100dvh;
   }
@@ -25,18 +25,19 @@
   }
   /* ---------- Header ---------- */
   .header {
-    background:#075e54; color:#fff; display:flex; align-items:center; gap:10px;
+    background:#0a2351; color:#fff; display:flex; align-items:center; gap:10px;
     padding:10px 12px; flex:0 0 auto; z-index:5;
     padding-top:calc(10px + env(safe-area-inset-top));
+    border-bottom:3px solid #ffc61a;
   }
   .avatar {
     width:40px; height:40px; border-radius:50%; flex:0 0 40px;
-    background:#128c7e; display:flex; align-items:center; justify-content:center;
+    background:#ffc61a; display:flex; align-items:center; justify-content:center;
+    font-size:22px; line-height:1;
   }
-  .avatar svg { width:24px; height:24px; }
   .hgroup { flex:1 1 auto; min-width:0; }
-  .hname { font-size:16px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .hstatus { font-size:12.5px; color:#cfe8e2; display:flex; align-items:center; gap:5px; }
+  .hname { font-size:14.5px; font-weight:700; letter-spacing:.02em; line-height:1.2; }
+  .hstatus { font-size:12.5px; color:#ffe9a8; display:flex; align-items:center; gap:5px; }
   .dot { width:8px; height:8px; border-radius:50%; background:#25d366; display:inline-block; }
   .reset-btn {
     background:rgba(255,255,255,.14); color:#fff; border:none; cursor:pointer;
@@ -46,10 +47,10 @@
   .reset-btn:active { background:rgba(255,255,255,.3); }
   /* ---------- Demo banner ---------- */
   .banner {
-    background:#fef3c7; color:#7c5e10; font-size:12.8px; line-height:1.35;
-    padding:8px 14px; text-align:center; flex:0 0 auto; border-bottom:1px solid #eadf9e; z-index:4;
+    background:#ffc61a; color:#0a2351; font-size:12.8px; line-height:1.35;
+    padding:8px 14px; text-align:center; flex:0 0 auto; border-bottom:1px solid #e0aa00; z-index:4;
   }
-  .banner b { color:#5f4a08; }
+  .banner b { color:#0a2351; }
   /* ---------- Chat ---------- */
   .chat {
     flex:1 1 auto; overflow-y:auto; padding:14px 12px 8px;
@@ -103,7 +104,7 @@
     width:96%; overflow:hidden; animation:pop .25s ease-out;
   }
   .card-head {
-    background:#075e54; color:#fff; padding:10px 14px; font-size:13.5px; font-weight:700;
+    background:#0a2351; color:#ffc61a; padding:10px 14px; font-size:13.5px; font-weight:700;
     letter-spacing:.02em; display:flex; align-items:center; gap:8px;
   }
   .card-body { padding:10px 14px 4px; font-size:14.5px; color:#111b21; }
@@ -114,21 +115,20 @@
   .card-body .v.normal { font-weight:400; }
   .urg { color:#c62828; }
   .card-note {
-    background:#f0f7f4; color:#33544b; font-size:13px; line-height:1.5;
-    padding:10px 14px; border-top:1px solid #e0ece7;
+    background:#eef3ff; color:#22345c; font-size:13px; line-height:1.5;
+    padding:10px 14px; border-top:1px solid #dbe4f7;
   }
-  .exemplo { background:#fff8e1; border:1px solid #ffe082; color:#7c5e10; border-radius:6px; padding:1px 6px; font-size:11.5px; font-weight:700; vertical-align:1px; }
   /* ---------- Quick replies ---------- */
   .chips {
     flex:0 0 auto; display:none; flex-wrap:wrap; gap:8px; padding:10px 12px 2px; background:transparent;
   }
   .chips.show { display:flex; }
   .chip {
-    background:#fff; border:1.5px solid #128c7e; color:#0b6e5d; font-size:14px; font-weight:600;
+    background:#fff; border:1.5px solid #0a2351; color:#0a2351; font-size:14px; font-weight:600;
     padding:9px 14px; border-radius:999px; cursor:pointer; font-family:inherit;
     box-shadow:0 1px 2px rgba(0,0,0,.10); animation:pop .2s ease-out;
   }
-  .chip:active { background:#e7f6f2; }
+  .chip:active { background:#fff3c4; }
   /* ---------- Input ---------- */
   .inputbar {
     flex:0 0 auto; display:flex; align-items:flex-end; gap:8px; padding:8px 10px;
@@ -145,14 +145,14 @@
   .field input::placeholder { color:#8696a0; }
   .send {
     width:48px; height:48px; flex:0 0 48px; border-radius:50%; border:none; cursor:pointer;
-    background:#128c7e; display:flex; align-items:center; justify-content:center;
+    background:#0a2351; display:flex; align-items:center; justify-content:center;
     box-shadow:0 1px 3px rgba(0,0,0,.25);
   }
-  .send:active { background:#0e7a6c; }
+  .send:active { background:#071a3d; }
   .send svg { width:22px; height:22px; margin-left:2px; }
   /* ---------- Footer ---------- */
   .footer {
-    flex:0 0 auto; background:#0b141a; color:#cfd8dc; display:flex; align-items:center; gap:10px;
+    flex:0 0 auto; background:#060d1f; color:#cfd8dc; display:flex; align-items:center; gap:10px;
     padding:9px 14px; padding-bottom:calc(9px + env(safe-area-inset-bottom));
   }
   .footer .ftext { flex:1 1 auto; font-size:12.3px; line-height:1.35; }
@@ -167,17 +167,15 @@
 <body>
 <div class="phone">
   <div class="header">
-    <div class="avatar" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M14.7 3.3a4.5 4.5 0 0 0-4.4 5.6L3 16.2V21h4.8v-3h3v-3h3l2.7-2.7a4.5 4.5 0 1 0-1.8-9zM17 8a1.8 1.8 0 1 1 1.8-1.8A1.8 1.8 0 0 1 17 8z" fill="#ffffff"/></svg>
-    </div>
+    <div class="avatar" aria-hidden="true">😂</div>
     <div class="hgroup">
-      <div class="hname">Chaveiro Assistência 24h</div>
+      <div class="hname">CHAVEIRO ASSISTÊNCIA 24 HORAS</div>
       <div class="hstatus"><span class="dot"></span><span id="statusTxt">online · responde na hora</span></div>
     </div>
-    <button class="reset-btn" id="resetBtn" type="button" title="Recomeçar a demonstração">&#8635; Recomeçar</button>
+    <button class="reset-btn" id="resetBtn" type="button" title="Recomeçar a conversa">&#8635; Recomeçar</button>
   </div>
 
-  <div class="banner">Demonstração interativa: <b>você é o cliente</b>. Toque em uma situação abaixo ou digite com as suas palavras — e veja o chamado chegar organizado para o André.</div>
+  <div class="banner">Agente configurado com os <b>preços e horários reais</b> da empresa: <b>você é o cliente</b>. Toque em uma situação abaixo ou digite com as suas palavras — e veja o chamado chegar organizado para o André.</div>
 
   <div class="chat" id="chat"></div>
 
@@ -188,13 +186,13 @@
       <input id="input" type="text" placeholder="Mensagem" autocomplete="off" enterkeyhint="send" aria-label="Digite sua mensagem">
     </div>
     <button class="send" id="sendBtn" type="button" aria-label="Enviar">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M3.4 20.4l17.8-7.5c.8-.35.8-1.45 0-1.8L3.4 3.6c-.66-.29-1.39.2-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .72.73 1.2 1.39.91z" fill="#ffffff"/></svg>
+      <svg viewBox="0 0 24 24" fill="none"><path d="M3.4 20.4l17.8-7.5c.8-.35.8-1.45 0-1.8L3.4 3.6c-.66-.29-1.39.2-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .72.73 1.2 1.39.91z" fill="#ffc61a"/></svg>
     </button>
   </div>
 
   <div class="footer">
-    <div class="ftext">Demonstração criada pela <b>Luduranoficiall</b> — agente de IA no WhatsApp para o seu negócio.</div>
-    <a href="https://wa.me/5512996262600?text=Oi%2C%20Lucas!%20Sou%20o%20Andr%C3%A9%2C%20do%20Chaveiro%20Assist%C3%AAncia%2024h.%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20agente%20e%20quero%20conversar." target="_blank" rel="noopener">
+    <div class="ftext">Agente de IA no WhatsApp criado pela <b>Luduranoficiall</b> para a CHAVEIRO ASSISTÊNCIA 24 HORAS.</div>
+    <a href="https://wa.me/5512996262600?text=Oi%2C%20Lucas!%20Sou%20o%20Andr%C3%A9%2C%20do%20Chaveiro%20Assist%C3%AAncia%2024%20Horas.%20Vi%20a%20vers%C3%A3o%20do%20agente%20com%20os%20meus%20dados%20reais%20e%20quero%20conversar." target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.6 1.2 1.4 2 2.5 2.6.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.5 0 .1 0 .4-.1.7z"/></svg>
       Falar com o Lucas
     </a>
@@ -313,8 +311,64 @@
     return [
       { label:'Fiquei trancado fora do carro agora à noite', action:'cenarioCarro' },
       { label:'Perdi a chave de casa', action:'cenarioCasa' },
-      { label:'Preciso de uma cópia de chave codificada', action:'cenarioChave' }
+      { label:'Preciso de uma cópia de chave codificada', action:'cenarioCodificada' },
+      { label:'Quero instalar uma fechadura digital', action:'cenarioDigitalInst' },
+      { label:'Minha fechadura quebrou, preciso de conserto', action:'cenarioConserto' }
     ];
+  }
+
+  /* ---------------- Catálogo real do André ---------------- */
+  var SERVICOS = {
+    carro:       { rotulo:'Abertura de carro popular', curto:'abertura de carro popular', preco:'R$ 150', tipo:'fixo' },
+    carroImp:    { rotulo:'Abertura de carro importado', curto:'abertura de carro importado', preco:'A combinar', tipo:'combinar', precisa:'veiculo', detRotulo:'Veículo' },
+    casa:        { rotulo:'Abertura de residência (chave simples)', curto:'abertura de residência', preco:'R$ 120', tipo:'fixo' },
+    tetra:       { rotulo:'Abertura de fechadura tetra chave', curto:'abertura de fechadura tetra chave', preco:'R$ 150', tipo:'fixo' },
+    gorje:       { rotulo:'Abertura de chave gorje / multiponto', curto:'abertura de chave gorje/multiponto', preco:'A partir de R$ 200', tipo:'partir', precisa:'marca', detRotulo:'Marca' },
+    digitalInst: { rotulo:'Instalação de fechadura digital de sobrepor', curto:'instalação de fechadura digital', preco:'R$ 200 a R$ 250', tipo:'faixa' },
+    digitalAb:   { rotulo:'Abertura de fechadura digital', curto:'abertura de fechadura digital', preco:'A combinar', tipo:'combinar', precisa:'marca', detRotulo:'Marca/modelo' },
+    codificada:  { rotulo:'Chave codificada', curto:'chave codificada', preco:'A combinar', tipo:'combinar', precisa:'veiculo', detRotulo:'Veículo' },
+    conserto:    { rotulo:'Conserto de fechadura', curto:'conserto de fechadura', preco:'A partir de R$ 120', tipo:'partir' },
+    confeccao:   { rotulo:'Confecção de chave de fechadura simples', curto:'confecção de chave', preco:'R$ 150', tipo:'fixo' }
+  };
+  var SAUDACAO_SERVICO = {
+    carro: 'Poxa, que situação chata — mas fica tranquilo, isso a gente resolve. 🚗 O André faz a abertura do carro sem danificar a porta nem a fechadura.',
+    carroImp: 'Entendi, carro importado. 🚗 O André faz a abertura sem danificar a porta nem a fechadura. Nesse caso o valor é a combinar, porque depende do modelo — ele confirma o preço exato com você antes de sair.',
+    casa: 'Entendi — ficar fora de casa trava o dia de qualquer um. 🏠 O André faz a abertura sem dano, residencial e comercial.',
+    tetra: 'Entendi: abertura de fechadura tetra chave. 🔑',
+    gorje: 'Entendi: abertura de chave gorje ou multiponto. 🔑 O valor é a partir de R$ 200 e o final depende da marca da fechadura.',
+    digitalInst: 'Boa escolha! 📲 O André instala fechadura digital de sobrepor, residencial e comercial.',
+    digitalAb: 'Entendi: abertura de fechadura digital. 📲 O valor é a combinar, porque varia conforme a fechadura — o André confirma o preço exato com você antes de sair.',
+    codificada: 'Boa! Fazemos chave codificada, com o chip, sim. 🔑 O valor é a combinar, porque depende do modelo e do ano do carro.',
+    conserto: 'Entendi: conserto de fechadura. 🛠 O André instala e repara fechaduras, residencial e comercial.',
+    confeccao: 'Boa! O André faz confecção de chaves e cópias. 🔑'
+  };
+
+  /* ---------------- Horários reais do André ---------------- */
+  /* getDay(): 0=domingo ... 6=sábado. Sábado = folga (null). */
+  var EXPEDIENTE = { 0:[16,22], 1:[8,22], 2:[8,22], 3:[8,12], 4:[8,23], 5:[8,23], 6:null };
+  var DIAS = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+  function agoraSim(){
+    var p = new URLSearchParams(window.location.search);
+    var d = new Date();
+    var dia = p.has('dia') ? parseInt(p.get('dia'), 10) : d.getDay();
+    var hora = p.has('hora') ? parseInt(p.get('hora'), 10) : d.getHours();
+    if (isNaN(dia) || dia < 0 || dia > 6) dia = d.getDay();
+    if (isNaN(hora) || hora < 0 || hora > 23) hora = d.getHours();
+    return { dia:dia, hora:hora };
+  }
+  function situacao(){
+    var a = agoraSim();
+    var exp = EXPEDIENTE[a.dia];
+    if (exp && a.hora >= exp[0] && a.hora < exp[1]) return { aberto:true, sabado:false, retorno:null };
+    for (var i = 0; i < 8; i++) {
+      var dd = (a.dia + i) % 7;
+      var e2 = EXPEDIENTE[dd];
+      if (!e2) continue;
+      if (i === 0 && a.hora >= e2[0]) continue;
+      var rotulo = (i === 0) ? 'hoje a partir das ' + e2[0] + 'h' : DIAS[dd] + ' a partir das ' + e2[0] + 'h';
+      return { aberto:false, sabado:(a.dia === 6), retorno:rotulo };
+    }
+    return { aberto:false, sabado:(a.dia === 6), retorno:'domingo a partir das 16h' };
   }
 
   /* ---------------- Text understanding ---------------- */
@@ -333,6 +387,13 @@
 
   var BAIRROS = ['Boa Viagem','Pina','Brasília Teimosa','Imbiribeira','Afogados','Mustardinha','Bongi','Cordeiro','Torre','Madalena','Graças','Espinheiro','Aflitos','Encruzilhada','Rosarinho','Tamarineira','Casa Forte','Parnamirim','Poço','Jaqueira','Derby','Ilha do Leite','Boa Vista','Santo Amaro','São José','Santo Antônio','Recife Antigo','Cabanga','Casa Amarela','Morro da Conceição','Vasco da Gama','Nova Descoberta','Macaxeira','Água Fria','Arruda','Campo Grande','Beberibe','Linha do Tiro','Alto José Bonifácio','Iputinga','Engenho do Meio','Várzea','Cidade Universitária','Dois Irmãos','Apipucos','Monteiro','Sítio dos Pintos','Guabiraba','Ibura','Jordão','Cohab','Piedade','Candeias','Barra de Jangada','Jaboatão dos Guararapes','Olinda','Paulista','Camaragibe','Abreu e Lima'];
   var BAIRROS_N = BAIRROS.map(function(b){ return norm(b); });
+
+  /* Bairros que o André atende em Recife (lista oficial dele, 21/12/2026). */
+  var ATENDIDOS = ['Boa Viagem','Ipsep','Pina','Ilha do Leite','Ilha do Retiro','Madalena','Cordeiro','Torre','Boa Vista','Espinheiro','Graças','Casa Forte','Apipucos','Santo Amaro','Recife Antigo','Abdias de Carvalho','Jardim São Paulo','Afogados','Imbiribeira','Encruzilhada','Derby','Hipódromo','Casa Amarela','Parnamirim'];
+  var ATENDIDOS_N = ATENDIDOS.map(function(b){ return norm(b); });
+  function atendeBairro(b){
+    return ATENDIDOS_N.indexOf(norm(b)) >= 0;
+  }
 
   function extractBairro(text){
     var t = ' ' + norm(text) + ' ';
@@ -371,10 +432,16 @@
   }
   function detectService(text){
     var t = norm(text);
-    var chave = /(codificad|copia de chave|chave com chip|chave reserva|canivete|telecomando|chip da chave|segunda via da chave)/.test(t);
-    if (chave) return 'chave';
+    if (/(codificad|chave com chip|chave reserva|canivete|telecomando|chip da chave|segunda via da chave|copia de chave codificada)/.test(t)) return 'codificada';
+    if (/(instala|coloca|colocar|quero uma).{0,30}(digital|eletronica)/.test(t) || /(digital|eletronica).{0,20}(instala|colocar)/.test(t)) return 'digitalInst';
+    if (/tetra/.test(t)) return 'tetra';
+    if (/(gorje|multiponto|multi ponto|ponto grafica|grafica)/.test(t)) return 'gorje';
+    if (/(digital|eletronica)/.test(t)) return 'digitalAb';
+    if (/importado/.test(t) && /(carro|veiculo|automovel)/.test(t)) return 'carroImp';
+    if (/(conserto|consertar|reparo|reparar|quebrad|quebrou|emperrad|travando|nao gira|defeito)/.test(t) && /(fechadura|porta|chave|macaneta)/.test(t)) return 'conserto';
+    if (/(confeccao|fazer uma chave|copia de chave|copia da chave|chave nova|fazer chave)/.test(t)) return 'confeccao';
     var carro = /(carro|veiculo|automovel|porta do carro|chave dentro do carro|trancado fora do carro|travei o carro|meu carro)/.test(t);
-    var casa = /(casa|apartamento|apto|residencia|porta de casa|fechadura de casa|trancado fora de casa|portao)/.test(t);
+    var casa = /(casa|apartamento|apto|residencia|porta de casa|fechadura de casa|trancado fora de casa|portao|comercio|loja|empresa)/.test(t);
     var generico = /(trancado|trancada|fora|perdi|perdeu|perdida|ficou dentro|esqueci)/.test(t);
     if (carro) return 'carro';
     if (casa) return 'casa';
@@ -390,37 +457,25 @@
   }
 
   /* ---------------- Conversation state ---------------- */
-  var FAIXAS = {
-    carro: { rotulo:'Abertura de carro',         faixa:'R$ 130 a R$ 190' },
-    casa:  { rotulo:'Abertura de casa',          faixa:'R$ 110 a R$ 170' },
-    chave: { rotulo:'Cópia de chave codificada', faixa:'R$ 280 a R$ 480' }
-  };
   var S = null;
   function freshState(){
     return {
       step:'menu',
-      servico:null,        // 'carro' | 'casa' | 'chave'
-      modelo:null,
+      servico:null,
+      detalhe:null,
       bairro:null,
+      areaVerificada:false,
       referencia:null,     // null = ainda não perguntou; '' = sem referência
-      faixaShown:false,
+      precoShown:false,
       urgencia:null,
       nome:null
     };
   }
-  function faixaAtual(){ return S.servico ? FAIXAS[S.servico] : null; }
-  function servicoLabel(){
-    if (!S) return '';
-    if (S.servico === 'chave') return 'cópia de chave codificada';
-    if (S.servico === 'carro') return 'abertura de carro';
-    if (S.servico === 'casa') return 'abertura de casa';
-    return '';
-  }
+  function servicoAtual(){ return S.servico ? SERVICOS[S.servico] : null; }
+  function servicoLabel(){ return S.servico ? SERVICOS[S.servico].curto : ''; }
   function composeResumo(){
     var partes = [];
-    if (S.servico === 'carro') partes.push('Cliente trancado fora do carro, precisa de abertura sem dano');
-    if (S.servico === 'casa') partes.push('Cliente sem a chave de casa, precisa de abertura da residência');
-    if (S.servico === 'chave') partes.push('Cópia de chave codificada' + (S.modelo ? ' — ' + S.modelo : ''));
+    if (S.servico) partes.push(cap(SERVICOS[S.servico].curto) + (S.detalhe ? ' — ' + S.detalhe : ''));
     if (S.bairro) partes.push('Bairro: ' + S.bairro);
     if (S.referencia) partes.push('Referência: ' + S.referencia);
     if (S.urgencia) partes.push(S.urgencia === 'Urgente — para agora' ? 'É urgente, para agora' : 'Pode ser agendado');
@@ -431,14 +486,23 @@
   function askServico(again){
     S.step = 'servico';
     agentSay(again
-      ? 'Sem problema. Me diz só qual é o serviço: abertura de carro, abertura de casa ou cópia de chave codificada?'
+      ? 'Sem problema. Me diz só qual é o serviço: abertura de carro ou de residência, chave codificada, fechadura digital, conserto ou confecção de chave?'
       : 'Qual é o serviço que você precisa?', function(){ setChips(menuChips()); });
   }
-  function askModelo(again){
-    S.step = 'modelo';
-    agentSay(again
-      ? 'Voltando: qual é o carro (modelo e ano, se souber) e você tem a outra chave ou perdeu todas?'
-      : 'Me conta: qual é o carro (modelo e ano, se souber) e você tem a outra chave ou perdeu todas?');
+  function askDetalhe(again){
+    S.step = 'detalhe';
+    var f = servicoAtual();
+    if (f.precisa === 'veiculo') {
+      agentSay(again
+        ? 'Voltando: qual é o carro (modelo e ano, se souber) e você tem a outra chave ou perdeu todas?'
+        : (S.servico === 'carroImp'
+          ? 'Me conta: qual é o carro (marca, modelo e ano)? É dessas informações que sai o valor.'
+          : 'Me conta: qual é o carro (modelo e ano, se souber) e você tem a outra chave ou perdeu todas?'));
+    } else {
+      agentSay(again
+        ? 'Voltando: você sabe a marca da fechadura? Se não souber, me diz "não sei" que o André identifica na hora.'
+        : 'Você sabe a marca da fechadura? O valor final depende dela. Se não souber, me diz "não sei" que o André identifica na hora, sem problema.');
+    }
   }
   function askBairro(again){
     S.step = 'bairro';
@@ -454,10 +518,20 @@
         setChips([{ label:'Não tenho referência', value:'__none__' }]);
       });
   }
-  function showFaixa(next){
-    S.faixaShown = true;
-    var f = faixaAtual();
-    agentSay('Sobre o valor: para ' + f.rotulo.toLowerCase() + ', a faixa de orçamento costuma ficar entre ' + f.faixa + ' (valor de exemplo nesta demonstração). O valor exato quem confirma é o André, com você, antes de sair — combinado e sem surpresa.', next);
+  function showPreco(next){
+    S.precoShown = true;
+    var f = servicoAtual();
+    var msg;
+    if (f.tipo === 'fixo') {
+      msg = 'Sobre o valor: para ' + f.curto + ', o preço do André é ' + f.preco + ', fechado. Ele confirma com você antes de sair — sem surpresa.';
+    } else if (f.tipo === 'faixa') {
+      msg = 'Sobre o valor: a ' + f.curto + ' fica em ' + f.preco + ', conforme o modelo da fechadura. O André confirma o valor exato com você antes de sair.';
+    } else if (f.tipo === 'partir') {
+      msg = 'Sobre o valor: ' + f.curto + ' é ' + f.preco.charAt(0).toLowerCase() + f.preco.slice(1) + '. O valor final depende ' + (f.precisa === 'marca' ? 'da marca da fechadura' : 'do que o André encontrar na hora') + ', e ele confirma o preço exato com você antes de fazer.';
+    } else {
+      msg = 'Sobre o valor: esse serviço é a combinar. O preço depende ' + (f.precisa === 'veiculo' ? 'do modelo e do ano do carro' : 'da marca e do modelo da fechadura') + ', e o André confirma o valor exato com você no chamado, antes de qualquer compromisso. Nada de número chutado.';
+    }
+    agentSay(msg, next);
   }
   function askUrgencia(again){
     S.step = 'urgencia';
@@ -476,12 +550,18 @@
       ? 'Só falta seu nome: como o André te chama quando chegar?'
       : 'Perfeito. Por último, qual é o seu nome? É para o André já te chamar pelo nome quando chegar.');
   }
+  function precoConfirmacao(){
+    var f = servicoAtual();
+    if (f.tipo === 'combinar') return 'a combinar (o André confirma o valor exato com você)';
+    return f.preco;
+  }
   function askConfirmacao(){
     S.step = 'confirmacao';
-    var f = faixaAtual();
+    var f = servicoAtual();
     var txt = 'Confere pra mim se está tudo certo:\n' +
-      '• Serviço: ' + f.rotulo + (S.modelo ? ' (' + S.modelo + ')' : '') + '\n' +
+      '• Serviço: ' + f.rotulo + (S.detalhe ? ' (' + S.detalhe + ')' : '') + '\n' +
       '• Bairro: ' + S.bairro + (S.referencia ? ' — referência: ' + S.referencia : '') + '\n' +
+      '• Valor: ' + precoConfirmacao() + '\n' +
       '• Quando: ' + (S.urgencia === 'Urgente — para agora' ? 'agora, com urgência' : 'agendado, sem urgência') + '\n' +
       '• Nome: ' + S.nome + '\n' +
       'Se estiver tudo certo, eu já mando o chamado pro André.';
@@ -502,18 +582,26 @@
         { label:'Urgência', value:'__fix_urg__' },
         { label:'Nome', value:'__fix_nome__' }
       ];
-      if (S.servico === 'chave') chips.splice(1, 0, { label:'Veículo', value:'__fix_modelo__' });
+      var f = servicoAtual();
+      if (f && f.precisa) chips.splice(1, 0, { label:(f.detRotulo || 'Detalhe'), value:'__fix_detalhe__' });
       setChips(chips);
     });
   }
 
   /* Data-driven progression: always asks for the first missing piece. */
   function nextStep(){
+    var f = servicoAtual();
     if (!S.servico) { askServico(false); return; }
-    if (S.servico === 'chave' && !S.modelo) { askModelo(false); return; }
+    if (f.precisa && !S.detalhe) { askDetalhe(false); return; }
     if (!S.bairro) { askBairro(false); return; }
+    if (!S.areaVerificada) {
+      S.areaVerificada = true;
+      if (!atendeBairro(S.bairro)) {
+        agentSay('Anotei o bairro: ' + S.bairro + '. Ele não está na lista dos bairros que o André atende direto, mas eu registro o seu chamado do mesmo jeito e o André confirma com você se consegue atender aí — sem te deixar sem resposta, combinado?');
+      }
+    }
     if (S.referencia === null) { askReferencia(false); return; }
-    if (!S.faixaShown) { showFaixa(function(){ nextStep(); }); return; }
+    if (!S.precoShown) { showPreco(function(){ nextStep(); }); return; }
     if (!S.urgencia) { askUrgencia(false); return; }
     if (!S.nome) { askNome(false); return; }
     askConfirmacao();
@@ -521,7 +609,7 @@
   function resumeStep(){
     switch (S.step) {
       case 'servico': askServico(true); break;
-      case 'modelo': askModelo(true); break;
+      case 'detalhe': askDetalhe(true); break;
       case 'bairro': askBairro(true); break;
       case 'referencia': askReferencia(true); break;
       case 'urgencia': askUrgencia(true); break;
@@ -535,16 +623,8 @@
     opts = opts || {};
     var mudou = S.servico !== svc;
     S.servico = svc;
-    if (mudou) { S.faixaShown = false; if (svc !== 'chave') S.modelo = null; }
-    if (svc === 'carro' && !opts.silent) {
-      agentSay('Poxa, que situação chata — mas fica tranquilo, isso a gente resolve rápido. 🚗 O André faz a abertura do carro sem danificar a porta nem a fechadura.');
-    }
-    if (svc === 'casa' && !opts.silent) {
-      agentSay('Entendi — ficar fora de casa trava o dia de qualquer um. 🏠 O André faz a abertura sem dano e, se quiser, já troca o segredo da fechadura para a chave perdida não servir mais.');
-    }
-    if (svc === 'chave' && !opts.silent) {
-      agentSay('Boa! Fazemos cópia de chave codificada, com o chip, sim. 🔑');
-    }
+    if (mudou) { S.precoShown = false; S.detalhe = null; }
+    if (!opts.silent && SAUDACAO_SERVICO[svc]) agentSay(SAUDACAO_SERVICO[svc]);
   }
   function acknowledgeCollected(){
     var partes = [];
@@ -561,22 +641,25 @@
     var q = isQuestion(text);
     if (/(quanto custa|qual o preco|qual o valor|quanto fica|quanto e o servico|tem ideia de preco)/.test(t) || (q && /(preco|valor|custa|orcamento)/.test(t))) {
       if (S.servico) {
-        var f = faixaAtual();
-        agentSay('Consigo te adiantar: para ' + f.rotulo.toLowerCase() + ', a faixa costuma ficar entre ' + f.faixa + ' (valor de exemplo aqui na demonstração). O valor exato o André confirma com você antes de sair.');
-        S.faixaShown = true;
+        var f = servicoAtual();
+        if (f.tipo === 'combinar') {
+          agentSay('Esse serviço é a combinar: o valor depende ' + (f.precisa === 'veiculo' ? 'do modelo e do ano do carro' : 'da marca e do modelo da fechadura') + '. Eu registro tudo e o André confirma o valor exato com você antes de qualquer compromisso.');
+        } else {
+          agentSay('Consigo te adiantar: ' + f.curto + ' — ' + f.preco + '. O André confirma o valor exato com você antes de sair.');
+        }
       } else {
-        agentSay('Depende do serviço: abertura de carro, abertura de casa ou chave codificada têm faixas diferentes, e o André sempre confirma o valor exato com você antes de sair, sem surpresa.');
+        agentSay('Depende do serviço: abertura de residência com chave simples é R$ 120, abertura de carro popular é R$ 150, conserto de fechadura é a partir de R$ 120 e chave codificada é a combinar. Me conta qual é o seu caso que eu te passo o valor certinho.');
       }
       resumeStep();
       return true;
     }
     if (q && /(robo|bot|inteligencia artificial|pessoa de verdade|ser humano|quem e voce|atendente de verdade)/.test(t)) {
-      agentSay('Sou o atendimento automático da Chaveiro Assistência 24h. 🤖 Eu atendo na hora, a qualquer hora do dia ou da noite, e passo tudo organizadinho para o André — é ele quem vai até você.');
+      agentSay('Sou o atendimento automático da CHAVEIRO ASSISTÊNCIA 24 HORAS. 🤖 Eu atendo na hora, a qualquer hora do dia ou da noite, e passo tudo organizadinho para o André — é ele quem vai até você.');
       resumeStep();
       return true;
     }
     if (q && /(demora|quanto tempo|chega em quanto|tempo de chegada|demoram)/.test(t)) {
-      agentSay('Em Recife, o André chega em até 20 minutos depois que o chamado é confirmado. Por isso eu já deixo tudo organizado: é ele confirmar e sair.');
+      agentSay('O tempo de chegada depende do seu bairro e de onde o André estiver. Por isso eu já deixo o chamado completo e organizado: ele confirma o prazo com você antes de sair.');
       resumeStep();
       return true;
     }
@@ -585,8 +668,8 @@
       resumeStep();
       return true;
     }
-    if (q && /(horario|que horas|funciona|abre|fecha|madrugada|domingo|feriado|24 horas|24h)/.test(t)) {
-      agentSay('A gente atende 24 horas, todos os dias — madrugada, domingo e feriado também. Chaveiro não tem hora, né? 😅');
+    if (q && /(horario|que horas|funciona|abre|fecha|madrugada|domingo|sabado|feriado|24 horas|24h)/.test(t)) {
+      agentSay('O André atende pessoalmente segunda e terça das 8h às 22h, quarta das 8h ao meio-dia, quinta e sexta das 8h às 23h e domingo das 16h às 22h. Sábado é a folga dele. Fora desses horários, eu atendo, organizo tudo e deixo seu chamado priorizado para o retorno dele — a marca é 24 horas e você nunca fica sem resposta.');
       resumeStep();
       return true;
     }
@@ -607,13 +690,13 @@
     S = freshState();
     S.step = 'cancelado';
     agentSay('Tudo bem, cancelei este chamado por aqui. Sem problema nenhum. 👍');
-    agentSay('Se precisar da gente — abertura de carro, de casa ou chave codificada, 24h em Recife — é só chamar de novo.', function(){
-      setChips([{ label:'Começar uma nova simulação', action:'restart' }]);
+    agentSay('Se precisar da gente — abertura de veículos, instalação e reparo de fechaduras, confecção de chaves e cópias, 24h — é só chamar de novo.', function(){
+      setChips([{ label:'Começar uma nova conversa', action:'restart' }]);
     });
   }
-  function switchService(svc, originalText){
-    S.servico = null; S.modelo = null; S.faixaShown = false;
-    agentSay('Sem problema, troquei aqui: agora é ' + (svc === 'chave' ? 'cópia de chave codificada' : svc === 'carro' ? 'abertura de carro' : 'abertura de casa') + '. 👍');
+  function switchService(svc){
+    S.servico = null; S.detalhe = null; S.precoShown = false;
+    agentSay('Sem problema, troquei aqui: agora é ' + SERVICOS[svc].curto + '. 👍');
     applyService(svc, { silent:true });
     nextStep();
   }
@@ -630,9 +713,11 @@
 
   function handleChip(chip){
     if (chip.action === 'restart') { start(); return; }
-    if (chip.action === 'cenarioCarro') { applyService('carro'); absorbRestart(); nextStep(); return; }
-    if (chip.action === 'cenarioCasa') { applyService('casa'); absorbRestart(); nextStep(); return; }
-    if (chip.action === 'cenarioChave') { applyService('chave'); absorbRestart(); nextStep(); return; }
+    if (chip.action === 'cenarioCarro') { applyService('carro'); nextStep(); return; }
+    if (chip.action === 'cenarioCasa') { applyService('casa'); nextStep(); return; }
+    if (chip.action === 'cenarioCodificada') { applyService('codificada'); nextStep(); return; }
+    if (chip.action === 'cenarioDigitalInst') { applyService('digitalInst'); nextStep(); return; }
+    if (chip.action === 'cenarioConserto') { applyService('conserto'); nextStep(); return; }
     if (chip.value === '__none__' && S.step === 'referencia') { S.referencia = ''; nextStep(); return; }
     if ((chip.value === 'Urgente — para agora' || chip.value === 'Agendado — sem urgência') && S.step === 'urgencia') {
       S.urgencia = chip.value; nextStep(); return;
@@ -641,8 +726,8 @@
     if (chip.value === '__fix__' && S.step === 'confirmacao') { askCorrecao(); return; }
     if (S.step === 'corrigir') {
       switch (chip.value) {
-        case '__fix_servico__': S.servico = null; S.modelo = null; S.faixaShown = false; askServico(true); return;
-        case '__fix_modelo__': S.modelo = null; askModelo(true); return;
+        case '__fix_servico__': S.servico = null; S.detalhe = null; S.precoShown = false; askServico(true); return;
+        case '__fix_detalhe__': S.detalhe = null; askDetalhe(true); return;
         case '__fix_bairro__': S.bairro = null; askBairro(true); return;
         case '__fix_ref__': S.referencia = null; askReferencia(true); return;
         case '__fix_urg__': S.urgencia = null; askUrgencia(true); return;
@@ -650,13 +735,12 @@
       }
     }
   }
-  function absorbRestart(){ /* chips de cenário não carregam dados extras */ }
 
   function handleFreeText(text){
     var t = norm(text);
 
     if (S.step === 'fim') {
-      if (/(obrigad|valeu)/.test(t)) agentSay('Por nada! Conte com a Chaveiro Assistência 24h quando precisar. 🔑');
+      if (/(obrigad|valeu)/.test(t)) agentSay('Por nada! Conte com a CHAVEIRO ASSISTÊNCIA 24 HORAS quando precisar. 🔑');
       else agentSay('Seu chamado já está com o André. 👍 Quer testar outro caso? É só tocar em "Fazer outra simulação".');
       return;
     }
@@ -667,8 +751,8 @@
     /* troca de assunto: pediu outro serviço no meio do fluxo */
     var svc = detectService(text);
     if (svc && S.servico && svc !== S.servico && S.step !== 'confirmacao' && S.step !== 'corrigir') {
-      if (/(na verdade|melhor|troca|mudei|outro servico|em vez)/.test(t) || S.step === 'modelo' || S.step === 'bairro') {
-        switchService(svc, text);
+      if (/(na verdade|melhor|troca|mudei|outro servico|em vez)/.test(t) || S.step === 'detalhe' || S.step === 'bairro') {
+        switchService(svc);
         return;
       }
     }
@@ -681,9 +765,9 @@
       case 'menu': {
         if (!svc) {
           if (/(^|\s)(oi|ola|opa|hey|bom dia|boa tarde|boa noite)([\s,!?.]|$)/.test(t)) {
-            agentSay('Oi! Que bom que chamou. Me conta o que aconteceu: você se trancou fora do carro, perdeu a chave de casa ou precisa de uma cópia de chave codificada?', function(){ setChips(menuChips()); });
+            agentSay('Oi! Que bom que chamou. Me conta o que aconteceu: abertura de carro ou de casa, chave codificada, fechadura digital, conserto ou confecção de chave?', function(){ setChips(menuChips()); });
           } else {
-            agentSay('Consigo te ajudar com abertura de carro, abertura de casa e cópia de chave codificada, 24h em Recife. Qual dessas situações é a sua?', function(){ setChips(menuChips()); });
+            agentSay('Consigo te ajudar com abertura de veículos, abertura de residência, chave codificada, fechadura digital, conserto de fechadura e confecção de chaves — residencial e comercial, 24h. Qual dessas situações é a sua?', function(){ setChips(menuChips()); });
           }
           return;
         }
@@ -694,7 +778,7 @@
       }
       case 'servico': {
         if (!svc) {
-          agentSay('Não consegui identificar. É abertura de carro, abertura de casa ou cópia de chave codificada?', function(){ setChips(menuChips()); });
+          agentSay('Não consegui identificar. É abertura de carro, abertura de casa, chave codificada, fechadura digital, conserto ou confecção de chave?', function(){ setChips(menuChips()); });
           return;
         }
         applyService(svc, { silent:true });
@@ -702,14 +786,19 @@
         nextStep();
         return;
       }
-      case 'modelo': {
-        S.modelo = cleanVal(text, 80);
-        agentSay('Anotado: ' + S.modelo + '.');
+      case 'detalhe': {
+        if (/^(nao sei|sei la|nao lembro)/.test(t)) {
+          S.detalhe = 'Não soube informar — o André identifica na hora';
+          agentSay('Sem problema, anotei que o André identifica na hora.');
+        } else {
+          S.detalhe = cleanVal(text, 80);
+          agentSay('Anotado: ' + S.detalhe + '.');
+        }
         nextStep();
         return;
       }
       case 'bairro': {
-        if (S.bairro) { /* extraído da própria frase */ nextStep(); return; }
+        if (S.bairro) { nextStep(); return; }
         if (isQuestion(text)) { askBairro(true); return; }
         if (text.trim().length > 90) {
           agentSay('Acho que me perdi um pouquinho aí. 😅 Me manda só o nome do bairro, por favor?');
@@ -764,8 +853,8 @@
         if (/(referencia|ponto)/.test(t)) { S.referencia = null; askReferencia(true); return; }
         if (/(urgencia|quando|horario)/.test(t)) { S.urgencia = null; askUrgencia(true); return; }
         if (/(nome)/.test(t)) { S.nome = null; askNome(true); return; }
-        if (/(modelo|carro do servico|veiculo)/.test(t) && S.servico === 'chave') { S.modelo = null; askModelo(true); return; }
-        if (/(servico|serviço)/.test(t)) { S.servico = null; S.modelo = null; S.faixaShown = false; askServico(true); return; }
+        if (/(marca|modelo|veiculo|carro do servico|detalhe)/.test(t) && servicoAtual() && servicoAtual().precisa) { S.detalhe = null; askDetalhe(true); return; }
+        if (/(servico)/.test(t)) { S.servico = null; S.detalhe = null; S.precoShown = false; askServico(true); return; }
         agentSay('Me diz o que você quer corrigir: serviço, bairro, referência, urgência ou nome.', function(){
           setChips([
             { label:'Serviço', value:'__fix_servico__' },
@@ -786,10 +875,15 @@
   /* ---------------- Finish + professional panel ---------------- */
   function finish(){
     S.step = 'fim';
+    var sit = situacao();
     var primeiroNome = S.nome ? S.nome.split(' ')[0] : '';
     agentSay('Pronto' + (primeiroNome ? ', ' + primeiroNome : '') + '! ✅ Seu chamado foi registrado e já caiu direto no WhatsApp do André, organizado.');
-    agentSay('Ele confirma o valor exato com você e sai em seguida — em Recife, a chegada é em até 20 minutos. Fica com o celular por perto, tá?');
-    agentSay('Obrigado por chamar a Chaveiro Assistência 24h. Se precisar de qualquer outra coisa, é só escrever aqui.', function(){
+    if (sit.aberto) {
+      agentSay('O André está em horário de atendimento agora: ele confirma o valor com você e sai em seguida. Fica com o celular por perto, tá?');
+    } else {
+      agentSay('O André está fora do horário de atendimento dele agora' + (sit.sabado ? ' — sábado é a folga dele' : '') + ', mas seu chamado NÃO ficou perdido: ele ficou organizado e marcado como prioritário para o retorno dele, ' + sit.retorno + '. É a marca 24 horas trabalhando por você: você chamou, foi atendido e já está na frente da fila.');
+    }
+    agentSay('Obrigado por chamar a CHAVEIRO ASSISTÊNCIA 24 HORAS. Se precisar de qualquer outra coisa, é só escrever aqui.', function(){
       showCard();
       setChips([{ label:'Fazer outra simulação', action:'restart' }]);
     });
@@ -802,21 +896,29 @@
   function showCard(){
     var wrap = document.createElement('div');
     wrap.className = 'card-wrap';
-    var f = faixaAtual();
+    var f = servicoAtual();
+    var sit = situacao();
+    var orcamento = (f.tipo === 'combinar')
+      ? 'A combinar — o André confirma o valor exato'
+      : f.preco + (f.tipo === 'partir' ? ' (valor final confirmado pelo André)' : '');
     var linhas = '';
     linhas += '<div class="line"><div class="k">Serviço</div><div class="v">' + escapeHtml(f.rotulo) + '</div></div>';
-    if (S.modelo) linhas += '<div class="line"><div class="k">Veículo</div><div class="v normal">' + escapeHtml(S.modelo) + '</div></div>';
+    if (S.detalhe) linhas += '<div class="line"><div class="k">' + escapeHtml(f.detRotulo || 'Detalhe') + '</div><div class="v normal">' + escapeHtml(S.detalhe) + '</div></div>';
     linhas += '<div class="line"><div class="k">Bairro</div><div class="v">' + escapeHtml(S.bairro) + '</div></div>';
+    if (!atendeBairro(S.bairro)) linhas += '<div class="line"><div class="k">Área</div><div class="v normal">Fora da lista de bairros — o André confirma se atende a região</div></div>';
     if (S.referencia) linhas += '<div class="line"><div class="k">Referência</div><div class="v normal">' + escapeHtml(S.referencia) + '</div></div>';
     linhas += '<div class="line"><div class="k">Urgência</div><div class="' + (S.urgencia.indexOf('Urgente') === 0 ? 'v urg' : 'v') + '">' + escapeHtml(S.urgencia) + '</div></div>';
     linhas += '<div class="line"><div class="k">Cliente</div><div class="v">' + escapeHtml(S.nome) + '</div></div>';
-    linhas += '<div class="line"><div class="k">Orçamento</div><div class="v normal">' + escapeHtml(f.faixa) + ' <span class="exemplo">EXEMPLO</span></div></div>';
+    linhas += '<div class="line"><div class="k">Orçamento</div><div class="v normal">' + escapeHtml(orcamento) + '</div></div>';
+    linhas += '<div class="line"><div class="k">Situação</div><div class="v normal">' + (sit.aberto ? 'Dentro do horário do André' : 'Fora do horário — prioritário p/ o retorno (' + escapeHtml(sit.retorno) + ')') + '</div></div>';
     linhas += '<div class="line"><div class="k">Resumo</div><div class="v normal">' + escapeHtml(composeResumo()) + '</div></div>';
+    var nota = 'É assim que o chamado chega para você, André: completo e organizado, com o preço real da sua tabela. Nos serviços "a combinar", ele já leva os dados que definem o valor, para você só confirmar o preço exato com o cliente.';
+    if (!sit.aberto) nota += ' Este chamado chegou fora do seu horário: ficou marcado como prioritário para o seu retorno, ' + sit.retorno + '.';
     wrap.innerHTML =
       '<div class="card">' +
         '<div class="card-head">📋 CHAMADO ORGANIZADO — assim o André recebe</div>' +
         '<div class="card-body">' + linhas + '</div>' +
-        '<div class="card-note">É assim que o chamado chega para você, André: completo e organizado, pronto para só confirmar o valor e sair. Sem cliente preso em menu de números, sem resposta pronta que não entende o caso — e sem você digitando enquanto dirige. Os valores são de exemplo: quem define a faixa real é você.</div>' +
+        '<div class="card-note">' + escapeHtml(nota) + '</div>' +
       '</div>';
     chat.appendChild(wrap);
     scrollDown();
@@ -849,12 +951,16 @@
     chat.appendChild(day);
     var notice = document.createElement('div');
     notice.className = 'notice';
-    notice.textContent = '🔒 Demonstração simulada: nenhuma mensagem sai do seu aparelho. Faça o papel do cliente e converse à vontade.';
+    notice.textContent = '🔒 Simulação do agente: nenhuma mensagem sai do seu aparelho. Faça o papel do cliente e converse à vontade.';
     chat.appendChild(notice);
     S = freshState();
     clearChips();
-    agentSay(greeting() + '! 🔑 Aqui é o atendimento da Chaveiro Assistência 24h, do André.');
-    agentSay('Atendemos em Recife 24 horas, todos os dias, com chegada em até 20 minutos na cidade. Sem central: quem vai até você é o próprio André, com mais de 25 anos de experiência.');
+    var sit = situacao();
+    agentSay(greeting() + '! 😂 Aqui é o atendimento da CHAVEIRO ASSISTÊNCIA 24 HORAS, do André.');
+    agentSay('A marca atende 24 horas, todos os dias: abertura de veículos, instalação e reparo de fechaduras, confecção de chaves e cópias — residencial e comercial. Quem responde na hora sou eu, o atendimento automático, e o André recebe tudo organizado.');
+    if (!sit.aberto) {
+      agentSay('Só um aviso: agora o André está fora do horário de atendimento dele' + (sit.sabado ? ' (sábado é a folga dele)' : '') + '. Pode chamar sem medo: eu registro tudo e o seu chamado fica priorizado para o retorno dele, ' + sit.retorno + '.');
+    }
     agentSay('Como posso te ajudar agora?', function(){ setChips(menuChips()); });
     S.step = 'menu';
   }
