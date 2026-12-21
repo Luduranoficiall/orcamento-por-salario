@@ -162,6 +162,79 @@
     padding:9px 13px; border-radius:999px; white-space:nowrap; display:flex; align-items:center; gap:6px;
   }
   .footer a svg { width:16px; height:16px; }
+  /* ---------- Abas de visão ---------- */
+  [hidden] { display:none !important; }
+  .tabs {
+    flex:0 0 auto; display:flex; background:#0a2351; z-index:5;
+    border-bottom:1px solid #071a3d;
+  }
+  .tab {
+    flex:1 1 0; background:transparent; border:none; cursor:pointer; font-family:inherit;
+    color:#ffe9a8; font-size:13px; font-weight:600; padding:10px 4px;
+    border-bottom:3px solid transparent; white-space:nowrap;
+  }
+  .tab.active { color:#0a2351; background:#ffc61a; border-bottom-color:#ffc61a; }
+  .tab .bdg {
+    display:inline-block; min-width:19px; padding:1px 5px; margin-left:5px; border-radius:999px;
+    background:#c62828; color:#fff; font-size:11px; font-weight:700; text-align:center;
+  }
+  .tab.active .bdg { background:#0a2351; color:#ffc61a; }
+  .view { flex:1 1 auto; overflow-y:auto; }
+  /* ---------- Painel do André ---------- */
+  .panelview { background:#060d1f; padding:14px 12px 18px; }
+  .p-head { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+  .p-title { color:#fff; font-size:17px; font-weight:800; letter-spacing:.01em; }
+  .p-live {
+    margin-left:auto; font-size:10.5px; font-weight:700; color:#ff8a80; border:1px solid #c62828;
+    border-radius:999px; padding:3px 8px; letter-spacing:.06em; white-space:nowrap;
+  }
+  .p-live i { display:inline-block; width:7px; height:7px; border-radius:50%; background:#ff5252; margin-right:5px; }
+  .p-sub { color:#9fb3d9; font-size:12.8px; line-height:1.45; margin-bottom:12px; }
+  .p-honest {
+    background:#0a2351; border:1px solid #ffc61a; border-radius:10px; color:#ffe9a8;
+    font-size:12.5px; line-height:1.5; padding:9px 12px; margin-bottom:14px;
+  }
+  .kpis { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; }
+  .kpi { background:#0d1f42; border:1px solid #1c3565; border-radius:12px; padding:11px 13px; }
+  .kpi .kn { font-size:26px; font-weight:800; color:#ffc61a; line-height:1.1; }
+  .kpi .kl { font-size:11.5px; color:#9fb3d9; letter-spacing:.05em; text-transform:uppercase; margin-top:2px; line-height:1.35; }
+  .p-sect { color:#fff; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; margin:4px 0 10px; }
+  .ticket {
+    background:#0d1f42; border:1px solid #1c3565; border-left:4px solid #ffc61a;
+    border-radius:10px; padding:11px 13px; margin-bottom:10px; color:#e8eefc;
+  }
+  .ticket .t-top { display:flex; align-items:flex-start; gap:8px; }
+  .ticket .t-svc { flex:1 1 auto; font-size:14.5px; font-weight:700; line-height:1.3; }
+  .ticket .t-time { font-size:11.5px; color:#9fb3d9; white-space:nowrap; padding-top:2px; }
+  .ticket .t-line { font-size:13px; color:#c6d3f2; margin-top:4px; line-height:1.45; }
+  .ticket .t-line b { color:#fff; }
+  .pill { display:inline-block; font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; margin-top:8px; letter-spacing:.02em; }
+  .pill.dentro { background:#123f24; color:#7be495; border:1px solid #25d366; }
+  .pill.fora { background:#3d2c07; color:#ffd54f; border:1px solid #ffc61a; }
+  .pill.sabado { background:#3a1050; color:#d1a7ff; border:1px solid #9c27b0; }
+  .p-empty {
+    border:1.5px dashed #1c3565; border-radius:12px; color:#9fb3d9; text-align:center;
+    font-size:13.5px; line-height:1.55; padding:22px 16px;
+  }
+  /* ---------- Cobertura ---------- */
+  .covview { background:#060d1f; padding:14px 12px 18px; }
+  .cov-note { color:#9fb3d9; font-size:12.8px; line-height:1.5; margin-bottom:12px; }
+  .cov-note b { color:#fff; }
+  .covgrid { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:16px; }
+  .covchip {
+    background:#0d1f42; border:1px solid #1c3565; color:#e8eefc; font-size:12.8px;
+    padding:7px 11px; border-radius:999px; display:inline-flex; align-items:center; gap:6px;
+  }
+  .covchip.hit { border-color:#ffc61a; color:#ffe9a8; }
+  .covchip .cn {
+    background:#ffc61a; color:#0a2351; font-size:10.5px; font-weight:800;
+    min-width:17px; height:17px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; padding:0 4px;
+  }
+  .bar-row { margin-bottom:9px; }
+  .bar-row .bl { display:flex; justify-content:space-between; font-size:12.8px; color:#e8eefc; margin-bottom:4px; }
+  .bar-row .bl b { color:#ffc61a; }
+  .bar-track { background:#0d1f42; border-radius:999px; height:9px; overflow:hidden; }
+  .bar-fill { background:#ffc61a; height:100%; border-radius:999px; }
 </style>
 </head>
 <body>
@@ -177,17 +250,54 @@
 
   <div class="banner">Agente configurado com os <b>preços e horários reais</b> da empresa: <b>você é o cliente</b>. Toque em uma situação abaixo ou digite com as suas palavras — e veja o chamado chegar organizado para o André.</div>
 
+  <div class="tabs" role="tablist">
+    <button class="tab active" id="tabChat" type="button">💬 Conversa</button>
+    <button class="tab" id="tabPanel" type="button">📊 Painel do André<span class="bdg" id="panelBadge" hidden>0</span></button>
+    <button class="tab" id="tabCov" type="button">🗺️ Cobertura</button>
+  </div>
+
   <div class="chat" id="chat"></div>
 
   <div class="chips" id="chips"></div>
 
-  <div class="inputbar">
+  <div class="inputbar" id="inputbar">
     <div class="field">
       <input id="input" type="text" placeholder="Mensagem" autocomplete="off" enterkeyhint="send" aria-label="Digite sua mensagem">
     </div>
     <button class="send" id="sendBtn" type="button" aria-label="Enviar">
       <svg viewBox="0 0 24 24" fill="none"><path d="M3.4 20.4l17.8-7.5c.8-.35.8-1.45 0-1.8L3.4 3.6c-.66-.29-1.39.2-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .72.73 1.2 1.39.91z" fill="#ffc61a"/></svg>
     </button>
+  </div>
+
+  <div class="view panelview" id="panelView" hidden>
+    <div class="p-head">
+      <div class="p-title">📊 Painel do André</div>
+      <div class="p-live"><i></i>SESSÃO DE TESTE</div>
+    </div>
+    <div class="p-sub">A fila de chamados que o agente organizou para o André, do jeito que ele acompanharia no celular: cada atendimento concluído na conversa entra aqui, completo e com a situação.</div>
+    <div class="p-honest">⚠️ Números só desta sessão de teste: cada chamado abaixo nasceu de uma conversa feita aqui nesta página. Não são dados reais da empresa. Recarregar a página zera a sessão.</div>
+    <div class="kpis">
+      <div class="kpi"><div class="kn" id="kTotal">0</div><div class="kl">Chamados nesta sessão</div></div>
+      <div class="kpi"><div class="kn" id="kDentro">0</div><div class="kl">Dentro do horário</div></div>
+      <div class="kpi"><div class="kn" id="kFora">0</div><div class="kl">Fora do horário · aguardando retorno</div></div>
+      <div class="kpi"><div class="kn" id="kSab">0</div><div class="kl">Sábado · prioritários</div></div>
+    </div>
+    <div class="p-sect">Fila de chamados</div>
+    <div id="filaList"></div>
+    <div class="p-empty" id="filaEmpty">Nenhum chamado ainda nesta sessão.<br>Conclua uma conversa na aba <b>Conversa</b> e o chamado organizado aparece aqui na fila do André.</div>
+  </div>
+
+  <div class="view covview" id="covView" hidden>
+    <div class="p-head">
+      <div class="p-title">🗺️ Cobertura do André</div>
+      <div class="p-live"><i></i>SESSÃO DE TESTE</div>
+    </div>
+    <div class="cov-note">Área de atendimento real informada pelo André: <b>24 bairros de Recife/PE</b>. Bairro fora desta lista não é recusado: o agente registra o chamado e o André confirma se atende a região. Os bairros marcados em amarelo são os que já receberam chamado <b>nesta sessão de teste</b>.</div>
+    <div class="p-sect">Bairros atendidos</div>
+    <div class="covgrid" id="covGrid"></div>
+    <div class="p-sect">Chamados desta sessão por bairro</div>
+    <div id="covBars"></div>
+    <div class="p-empty" id="covEmpty">Nenhum chamado concluído nesta sessão ainda. Quando um chamado for concluído na conversa, o bairro dele aparece marcado na grade e entra neste gráfico — sempre só com os dados desta sessão de teste.</div>
   </div>
 
   <div class="footer">
@@ -876,6 +986,7 @@
   function finish(){
     S.step = 'fim';
     var sit = situacao();
+    registrarChamado();
     var primeiroNome = S.nome ? S.nome.split(' ')[0] : '';
     agentSay('Pronto' + (primeiroNome ? ', ' + primeiroNome : '') + '! ✅ Seu chamado foi registrado e já caiu direto no WhatsApp do André, organizado.');
     if (sit.aberto) {
@@ -924,6 +1035,126 @@
     scrollDown();
   }
 
+  /* ---------------- Painel do André + Cobertura (sessão de teste) ---------------- */
+  var fila = [];
+  var panelView = document.getElementById('panelView');
+  var covView = document.getElementById('covView');
+  var inputbar = document.getElementById('inputbar');
+  var tabChat = document.getElementById('tabChat');
+  var tabPanel = document.getElementById('tabPanel');
+  var tabCov = document.getElementById('tabCov');
+  var panelBadge = document.getElementById('panelBadge');
+
+  function statusDoChamado(sit){
+    if (sit.sabado) return { key:'sabado', rotulo:'Sábado · prioritário p/ retorno (' + sit.retorno + ')' };
+    if (sit.aberto) return { key:'dentro', rotulo:'Dentro do horário do André' };
+    return { key:'fora', rotulo:'Fora do horário · aguardando retorno (' + sit.retorno + ')' };
+  }
+  function registrarChamado(){
+    var f = servicoAtual();
+    if (!f) return;
+    var st = statusDoChamado(situacao());
+    var orcamento = (f.tipo === 'combinar')
+      ? 'A combinar — o André confirma o valor exato'
+      : f.preco + (f.tipo === 'partir' ? ' (valor final confirmado pelo André)' : '');
+    fila.push({
+      servico: f.rotulo,
+      detalhe: S.detalhe ? (f.detRotulo || 'Detalhe') + ': ' + S.detalhe : '',
+      bairro: S.bairro,
+      foraArea: !atendeBairro(S.bairro),
+      referencia: S.referencia || '',
+      urgencia: S.urgencia,
+      nome: S.nome,
+      orcamento: orcamento,
+      statusKey: st.key,
+      status: st.rotulo,
+      hora: nowTime()
+    });
+    panelBadge.textContent = String(fila.length);
+    panelBadge.hidden = false;
+  }
+  function renderPainel(){
+    var dentro = 0, fora = 0, sab = 0;
+    fila.forEach(function(c){
+      if (c.statusKey === 'dentro') dentro++;
+      else if (c.statusKey === 'sabado') sab++;
+      else fora++;
+    });
+    document.getElementById('kTotal').textContent = String(fila.length);
+    document.getElementById('kDentro').textContent = String(dentro);
+    document.getElementById('kFora').textContent = String(fora);
+    document.getElementById('kSab').textContent = String(sab);
+    var list = document.getElementById('filaList');
+    list.innerHTML = '';
+    document.getElementById('filaEmpty').style.display = fila.length ? 'none' : 'block';
+    fila.slice().reverse().forEach(function(c){
+      var d = document.createElement('div');
+      d.className = 'ticket';
+      var h = '';
+      h += '<div class="t-top"><div class="t-svc">' + escapeHtml(c.servico) + '</div><div class="t-time">' + escapeHtml(c.hora) + '</div></div>';
+      if (c.detalhe) h += '<div class="t-line">' + escapeHtml(c.detalhe) + '</div>';
+      h += '<div class="t-line">📍 <b>' + escapeHtml(c.bairro) + '</b>' + (c.referencia ? ' · ' + escapeHtml(c.referencia) : '') + (c.foraArea ? ' · <span style="color:#ffd54f">fora da lista — o André confirma a região</span>' : '') + '</div>';
+      h += '<div class="t-line">👤 ' + escapeHtml(c.nome) + ' · ' + escapeHtml(c.urgencia) + '</div>';
+      h += '<div class="t-line">💰 ' + escapeHtml(c.orcamento) + '</div>';
+      h += '<span class="pill ' + c.statusKey + '">' + escapeHtml(c.status) + '</span>';
+      d.innerHTML = h;
+      list.appendChild(d);
+    });
+  }
+  function contagemBairros(){
+    var m = {};
+    fila.forEach(function(c){ m[c.bairro] = (m[c.bairro] || 0) + 1; });
+    return m;
+  }
+  function renderCobertura(){
+    var cont = contagemBairros();
+    var grid = document.getElementById('covGrid');
+    grid.innerHTML = '';
+    ATENDIDOS.forEach(function(b){
+      var n = cont[b] || 0;
+      var s = document.createElement('span');
+      s.className = 'covchip' + (n ? ' hit' : '');
+      s.textContent = b;
+      if (n) {
+        var badge = document.createElement('span');
+        badge.className = 'cn';
+        badge.textContent = String(n);
+        s.appendChild(badge);
+      }
+      grid.appendChild(s);
+    });
+    var bars = document.getElementById('covBars');
+    bars.innerHTML = '';
+    var entries = Object.keys(cont).map(function(k){ return [k, cont[k]]; })
+      .sort(function(a, b){ return b[1] - a[1] || (a[0] < b[0] ? -1 : 1); });
+    document.getElementById('covEmpty').style.display = entries.length ? 'none' : 'block';
+    var max = entries.length ? entries[0][1] : 1;
+    entries.forEach(function(e){
+      var row = document.createElement('div');
+      row.className = 'bar-row';
+      row.innerHTML = '<div class="bl"><span>' + escapeHtml(e[0]) + '</span><b>' + e[1] + (e[1] === 1 ? ' chamado' : ' chamados') + '</b></div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + Math.round(e[1] / max * 100) + '%"></div></div>';
+      bars.appendChild(row);
+    });
+  }
+  function showView(v){
+    var chatUI = (v === 'chat');
+    chat.style.display = chatUI ? '' : 'none';
+    chipsEl.style.display = chatUI ? '' : 'none';
+    inputbar.style.display = chatUI ? '' : 'none';
+    panelView.hidden = (v !== 'panel');
+    covView.hidden = (v !== 'cov');
+    tabChat.classList.toggle('active', v === 'chat');
+    tabPanel.classList.toggle('active', v === 'panel');
+    tabCov.classList.toggle('active', v === 'cov');
+    if (v === 'panel') renderPainel();
+    if (v === 'cov') renderCobertura();
+    if (chatUI) scrollDown();
+  }
+  tabChat.addEventListener('click', function(){ showView('chat'); });
+  tabPanel.addEventListener('click', function(){ showView('panel'); });
+  tabCov.addEventListener('click', function(){ showView('cov'); });
+
   /* ---------------- Wiring ---------------- */
   function userSend(text, chip){
     var clean = (text || '').trim();
@@ -940,10 +1171,12 @@
   });
   resetBtn.addEventListener('click', function(){
     queue = []; busy = false; hideTyping();
+    showView('chat');
     start();
   });
 
   function start(){
+    showView('chat');
     chat.innerHTML = '';
     var day = document.createElement('div');
     day.className = 'daychip';
